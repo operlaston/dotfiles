@@ -6,24 +6,28 @@ local scheme_def = wezterm.color.get_builtin_schemes()[scheme]
 local config = {}
 -- Use config builder object if possible
 if wezterm.config_builder then
-  config = wezterm.config_builder()
+	config = wezterm.config_builder()
 end
 
 -- config.enable_wayland = false
+config.default_domain = "WSL:Ubuntu"
 
 -- Spawn a fish shell in login mode
-config.default_prog = { "/usr/bin/fish", "-l" }
+-- config.default_prog = { "/usr/bin/fish", "-l" }
 config.color_scheme = scheme
-config.font_size = 15
+config.font_size = 17
 -- config.window_background_opacity = 1
 config.window_close_confirmation = "NeverPrompt"
 config.scrollback_lines = 3000
 config.default_workspace = "main"
 
+-- for shift+enter in claude code
+config.enable_kitty_keyboard = true
+
 -- Dim inactive panes
 config.inactive_pane_hsb = {
-  saturation = 0.5,
-  brightness = 0.5,
+	saturation = 0.5,
+	brightness = 0.5,
 }
 
 config.use_fancy_tab_bar = false
@@ -31,44 +35,41 @@ config.tab_bar_at_bottom = true
 config.hide_tab_bar_if_only_one_tab = true
 
 config.colors = {
-  tab_bar = {
-    background = "transparent",
-    active_tab = {
-      bg_color = "transparent",
-      fg_color = scheme_def.foreground,
-      intensity = "Bold",
-      italic = true,
-    },
-    inactive_tab = {
-      bg_color = "transparent",
-      fg_color = scheme_def.foreground,
-      intensity = "Half",
-    },
-    new_tab = {
-      bg_color = "transparent",
-      fg_color = scheme_def.foreground,
-    },
-  },
+	tab_bar = {
+		background = "transparent",
+		active_tab = {
+			bg_color = "transparent",
+			fg_color = scheme_def.foreground,
+			intensity = "Bold",
+			italic = true,
+		},
+		inactive_tab = {
+			bg_color = "transparent",
+			fg_color = scheme_def.foreground,
+			intensity = "Half",
+		},
+		new_tab = {
+			bg_color = "transparent",
+			fg_color = scheme_def.foreground,
+		},
+	},
 }
 
-config.window_background_opacity = 0.9
+-- config.window_background_opacity = 0.9
 
 -- Keys
 config.keys = {
-  { key = "n",          mods = "ALT",         action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
-  { key = "m",          mods = "ALT",         action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
-  { key = "h",          mods = "ALT",         action = act.ActivatePaneDirection("Left") },
-  { key = "j",          mods = "ALT",         action = act.ActivatePaneDirection("Down") },
-  { key = "k",          mods = "ALT",         action = act.ActivatePaneDirection("Up") },
-  { key = "l",          mods = "ALT",         action = act.ActivatePaneDirection("Right") },
-  { key = "w",          mods = "ALT",         action = act.CloseCurrentPane({ confirm = true }) },
+	{ key = "n", mods = "ALT", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
+	{ key = "m", mods = "ALT", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
+	{ key = "h", mods = "ALT", action = act.ActivatePaneDirection("Left") },
+	{ key = "j", mods = "ALT", action = act.ActivatePaneDirection("Down") },
+	{ key = "k", mods = "ALT", action = act.ActivatePaneDirection("Up") },
+	{ key = "l", mods = "ALT", action = act.ActivatePaneDirection("Right") },
+	{ key = "w", mods = "ALT", action = act.CloseCurrentPane({ confirm = true }) },
 }
 
-
 config.window_frame = {
-  font = wezterm.font({ family = "JetBrains Mono", weight = "Bold" }),
+	font = wezterm.font({ family = "JetBrains Mono", weight = "Bold" }),
 }
 
 return config
-
-
